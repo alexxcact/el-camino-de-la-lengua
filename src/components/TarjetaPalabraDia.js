@@ -8,6 +8,7 @@ import { mundos } from '../data/datos';
 import { RAICES } from '../data/raices';
 import { dondeViveRaiz } from '../data/raicesLogica';
 import { decirPalabra } from '../utils/voz';
+import { VOZ_SABEDOR_NOMBRE } from '../data/vozCredito';
 import PalabraIlustrada from './PalabraIlustrada';
 import FranjaTejida from './FranjaTejida';
 
@@ -59,7 +60,7 @@ export default function TarjetaPalabraDia({ palabra, retoCompletado, onReto, rac
             activeOpacity={0.8}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             accessibilityRole="button"
-            accessibilityLabel={`Escuchar ${palabra.p} con voz sintética de práctica`}
+            accessibilityLabel={`Escuchar ${palabra.p} en la voz de ${VOZ_SABEDOR_NOMBRE}`}
           >
             <Ionicons name="volume-high" size={20} color={colors.cielo} />
           </TouchableOpacity>

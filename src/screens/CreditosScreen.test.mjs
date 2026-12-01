@@ -29,6 +29,8 @@ test('créditos: autoría, los dos libros con sus datos y cuánto se usa cada un
   assert.match(t, /74 \| significados de palabras del vocabulario/);
   assert.match(t, /4 \| tótems familiares/);
   assert.match(t, /pendiente de revisión con la comunidad/);
+  assert.match(t, /VOZ DE LAS PALABRAS \| Lic\. Elmer Aldemar Ruano Arias/);
+  assert.doesNotMatch(t, /sintética/);
   app.unmount();
 });
 

@@ -10,6 +10,7 @@ import { APELLIDOS } from '../data/apellidos';
 import SolPasto from '../components/SolPasto';
 import FranjaTejida from '../components/FranjaTejida';
 import FondoSimbolos from '../components/FondoSimbolos';
+import { VOZ_SABEDOR_NOMBRE, VOZ_SABEDOR_ROL } from '../data/vozCredito';
 
 export const AUTOR = 'Ing. Alexander Cuaspud';
 
@@ -65,6 +66,13 @@ export default function CreditosScreen() {
         <Text style={s.autorNombre} accessibilityRole="header">{AUTOR}</Text>
       </View>
 
+      {/* La voz de las palabras */}
+      <View style={[s.card, s.autor]}>
+        <Text style={s.lbl}>VOZ DE LAS PALABRAS</Text>
+        <Text style={s.autorNombre}>{VOZ_SABEDOR_NOMBRE}</Text>
+        <Text style={s.vozRol}>{VOZ_SABEDOR_ROL}. Las 75 palabras del juego se escuchan con su pronunciación.</Text>
+      </View>
+
       <Text style={s.seccion}>Libros fuente</Text>
       <Text style={s.intro}>Los significados, las raíces, los apellidos y los relatos del juego vienen de estos libros. Cada ficha cita la página de donde sale.</Text>
 
@@ -102,7 +110,6 @@ export default function CreditosScreen() {
       <View style={s.card}>
         <Text style={s.nota}>Los significados son propuestas de los autores de estos libros a partir de las raíces de la lengua. Las familias, los cabildos y los sabedores pueden contarlos de otra manera.</Text>
         <Text style={s.nota}>El contenido está pendiente de revisión con la comunidad del pueblo Pasto.</Text>
-        <Text style={s.nota}>La voz que lee las palabras es sintética, solo para practicar.</Text>
         <Text style={s.nota}>El emblema es una interpretación del Sol de los Pastos de la cerámica pasta.</Text>
       </View>
 
@@ -123,6 +130,7 @@ const s = StyleSheet.create({
   card:  { ...ui.card, padding: 16, marginBottom: 12, overflow: 'hidden' },
   autor: { paddingTop: 0, alignItems: 'center', borderColor: 'rgba(250,199,117,0.5)' },
   lbl:   { fontSize: 10, color: colors.turquesaSuave, fontFamily: fonts.bold, letterSpacing: 2.5, marginTop: 14 },
+  vozRol: { color: colors.turquesaSuave, fontSize: 13, fontFamily: fonts.medium, textAlign: 'center', marginTop: 2, marginBottom: 4 },
   autorNombre: { color: colors.cielo, fontSize: 22, fontFamily: fonts.extra, marginTop: 4, marginBottom: 2, textAlign: 'center' },
 
   seccion: { color: colors.cielo, fontSize: 18, fontFamily: fonts.bold, marginTop: 12, marginBottom: 6 },

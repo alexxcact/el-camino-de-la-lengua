@@ -20,6 +20,7 @@ import BotonGlow from '../components/BotonGlow';
 import { sonar } from '../utils/sonidos';
 import { vibrar } from '../utils/feedback';
 import { decirPalabra, detenerVoz } from '../utils/voz';
+import { ROTULO_VOZ } from '../data/vozCredito';
 import { bancoDuelo, filtrarBancoDuelo, generarPreguntaDuelo } from '../utils/duelo';
 import FondoSimbolos from '../components/FondoSimbolos';
 import SimboloMundo from '../components/pasto/SimboloMundo';
@@ -340,7 +341,7 @@ export default function DueloScreen({ navigation }) {
             <TouchableOpacity onPress={() => decirPalabra(pregunta.target.p)} activeOpacity={0.85} style={s.audioBtn}>
               <Ionicons name="volume-high" size={52} color={colors.cielo} />
             </TouchableOpacity>
-            <Text style={s.audioHint}>Voz sintética de práctica · Toca para repetir</Text>
+            <Text style={s.audioHint}>{ROTULO_VOZ} · Toca para repetir</Text>
           </View>
         ) : (
           <View style={s.qCard}>

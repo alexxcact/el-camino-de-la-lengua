@@ -12,6 +12,7 @@ import { palabras, mundos, categorias } from '../data/datos';
 import { useJuego } from '../context/JuegoContext';
 import PishkuMascota from '../components/PishkuMascota';
 import { decirPalabra } from '../utils/voz';
+import { ROTULO_VOZ, VOZ_SABEDOR_NOMBRE } from '../data/vozCredito';
 import { sonar } from '../utils/sonidos';
 import PalabraIlustrada from '../components/PalabraIlustrada';
 import { RAICES } from '../data/raices';
@@ -184,7 +185,7 @@ export default function DiccionarioScreen({ route, navigation } = {}) {
                   style={s.audioBtn}
                   onPress={() => decirPalabra(item.p)}
                   accessibilityRole="button"
-                  accessibilityLabel={`Leer ${item.p} con voz sintética de práctica`}
+                  accessibilityLabel={`Escuchar ${item.p} en la voz de ${VOZ_SABEDOR_NOMBRE}`}
                   hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                   activeOpacity={0.7}
                 >
@@ -210,7 +211,7 @@ export default function DiccionarioScreen({ route, navigation } = {}) {
                 <View style={[s.divisorRombo, { borderColor: color }]} />
                 <View style={s.divisorLinea} />
               </View>
-              <Text style={s.fon}>Grafía: {item.fon} · Voz sintética de práctica</Text>
+              <Text style={s.fon}>Grafía: {item.fon} · {ROTULO_VOZ}</Text>
               <Text style={s.ej}>{item.ej}</Text>
               {(() => {
                 // ¿Dónde vive esta raíz? Nombres reales que la llevan (de Raíces de la palabra).

@@ -16,6 +16,7 @@ import IconoActividad from '../components/IconoActividad';
 import { sonar } from '../utils/sonidos';
 import { vibrar } from '../utils/feedback';
 import { decirPalabra, detenerVoz } from '../utils/voz';
+import { ROTULO_VOZ } from '../data/vozCredito';
 import { distinguirDibujos, sesionAprobada } from '../utils/ejercicios';
 import { ANFITRIONES } from '../data/personajesUtil';
 import { reaccionPara, cierreSinAprobar } from '../data/reacciones';
@@ -26,7 +27,7 @@ import { simboloDeJuego } from '../theme/pasto';
 const RONDAS = 5;
 
 // ══════════════════════════════════════════════════════════
-// ESCUCHA Y ELIGE — ejercicio con lectura sintética y dibujos
+// ESCUCHA Y ELIGE — ejercicio con la voz del sabedor y dibujos
 // ══════════════════════════════════════════════════════════
 export default function EscuchaScreen({ route, navigation }) {
   const { mundoId, palabrasPractica, modoPractica = false, nPreguntas, modoRepaso = false } = route.params || {};
@@ -200,7 +201,7 @@ export default function EscuchaScreen({ route, navigation }) {
               </Animated.View>
             </View>
           </TouchableOpacity>
-          <Text style={s.audioHint}>Voz sintética de práctica · Toca para repetir</Text>
+          <Text style={s.audioHint}>{ROTULO_VOZ} · Toca para repetir</Text>
         </View>
 
         {/* Dibujos y etiquetas para distinguir significados ambiguos */}
