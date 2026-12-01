@@ -7,6 +7,7 @@ import { ui, radii } from '../theme/ui';
 import Acompanante from '../components/Acompanante';
 import { APELLIDOS } from '../data/apellidos';
 import { buscarApellidos, lecturaApellido, partesDe } from '../data/apellidosLogica';
+import { otrosSignificados } from '../data/significadosRaiz';
 import { sonar } from '../utils/sonidos';
 import FondoSimbolos from '../components/FondoSimbolos';
 import SelloApertura from '../components/pasto/SelloApertura';
@@ -31,6 +32,9 @@ function FichaApellido({ entrada }) {
             <View key={i} style={[s.pieza, p.enlace && s.piezaEnlace]}>
               <Text style={s.piezaT}>{pieza(p.t)}</Text>
               <Text style={s.piezaSig}>{p.enlace ? 'enlace' : p.sig}</Text>
+              {!p.enlace && otrosSignificados(p.t, p.sig).length > 0 ? (
+                <Text style={s.piezaOtros}>también: {otrosSignificados(p.t, p.sig).join(', ')}</Text>
+              ) : null}
             </View>
           ))}
         </View>
@@ -163,6 +167,7 @@ const s = StyleSheet.create({
   piezaEnlace:{ backgroundColor: 'transparent', borderWidth: 1, borderColor: 'rgba(250,199,117,0.4)' },
   piezaT:    { color: colors.cielo, fontSize: 18, fontFamily: fonts.extra },
   piezaSig:  { color: colors.turquesaSuave, fontSize: 11, fontFamily: fonts.medium },
+  piezaOtros:{ color: colors.cielo, opacity: 0.75, fontSize: 10, fontFamily: fonts.medium, fontStyle: 'italic', textAlign: 'center', maxWidth: 140, marginTop: 2 },
   traduccion:{ color: colors.cielo, fontSize: 20, fontFamily: fonts.extra, textAlign: 'center', marginTop: 12 },
   lectura:   { ...ui.body, fontSize: 13, textAlign: 'center', marginTop: 4 },
   totem:     { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 10, paddingVertical: 6, borderRadius: radii.pill, backgroundColor: 'rgba(250,199,117,0.10)' },

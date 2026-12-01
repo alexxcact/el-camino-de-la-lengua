@@ -14,6 +14,7 @@ import { useJuego } from '../context/JuegoContext';
 import { sonar } from '../utils/sonidos';
 import { vibrar } from '../utils/feedback';
 import FondoSimbolos from '../components/FondoSimbolos';
+import { otrosSignificados } from '../data/significadosRaiz';
 import SelloApertura from '../components/pasto/SelloApertura';
 import { simboloDeJuego } from '../theme/pasto';
 
@@ -191,6 +192,9 @@ export default function RaicesScreen({ navigation, route }) {
               <View key={i} style={[s.pieza, p.enlace && s.piezaEnlace]}>
                 <Text style={s.piezaT}>{pieza(p.t)}</Text>
                 <Text style={s.piezaSig}>{p.enlace ? 'enlace' : p.sig}</Text>
+                {!p.enlace && otrosSignificados(p.t, p.sig).length > 0 ? (
+                  <Text style={s.piezaOtros}>también: {otrosSignificados(p.t, p.sig).join(', ')}</Text>
+                ) : null}
               </View>
             ))}
           </View>
@@ -220,6 +224,9 @@ export default function RaicesScreen({ navigation, route }) {
                 >
                   <Text style={s.fichaT}>{pieza(f.t)}</Text>
                   <Text style={s.fichaSig}>{f.sig}</Text>
+                  {otrosSignificados(f.t, f.sig).length > 0 ? (
+                    <Text style={s.fichaOtros} numberOfLines={2}>también: {otrosSignificados(f.t, f.sig).join(', ')}</Text>
+                  ) : null}
                 </TouchableOpacity>
               );
             })}
@@ -272,6 +279,8 @@ const s = StyleSheet.create({
   piezaEnlace:{ backgroundColor: 'transparent', borderWidth: 1, borderColor: 'rgba(250,199,117,0.4)' },
   piezaT:     { color: colors.cielo, fontSize: 17, fontFamily: fonts.extra },
   piezaSig:   { color: colors.turquesaSuave, fontSize: 11, fontFamily: fonts.medium },
+  piezaOtros: { color: colors.cielo, opacity: 0.75, fontSize: 10, fontFamily: fonts.medium, fontStyle: 'italic', textAlign: 'center', maxWidth: 130, marginTop: 2 },
+  fichaOtros: { color: colors.turquesaSuave, opacity: 0.8, fontSize: 9, fontFamily: fonts.medium, fontStyle: 'italic', textAlign: 'center', maxWidth: 120, marginTop: 1 },
   lectura:    { ...ui.body, fontSize: 14, marginTop: 12, textAlign: 'center' },
   fuente:     { ...ui.caption, color: colors.turquesaSuave, marginTop: 8, textAlign: 'center', fontStyle: 'italic' },
   botones:    { gap: 12, marginTop: 8 },

@@ -79,3 +79,15 @@ test('sin letras no busca y pide un apellido; tocar la lista limpia la búsqueda
   assert.doesNotMatch(buscarNodo(app.tree, n => n.type === 'Acompanante').props.mensaje, /Lo encontré/);
   app.unmount();
 });
+
+test('una misma raíz muestra todos sus significados: cuas es manantial en Cuastumal y también agua', () => {
+  const app = montar();
+  input(app).props.onChangeText('Cuastumal');
+  input(app).props.onSubmitEditing();
+  const t = textoFichas(app);
+  assert.match(t, /cuas \| manantial \| también: [^|]*agua/);
+  input(app).props.onChangeText('Cuaspud');
+  input(app).props.onSubmitEditing();
+  assert.match(textoFichas(app), /cuas \| agua \| también: [^|]*manantial/);
+  app.unmount();
+});

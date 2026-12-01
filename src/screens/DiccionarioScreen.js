@@ -17,6 +17,7 @@ import { sonar } from '../utils/sonidos';
 import PalabraIlustrada from '../components/PalabraIlustrada';
 import { RAICES } from '../data/raices';
 import { dondeViveRaiz } from '../data/raicesLogica';
+import { significadosDe } from '../data/significadosRaiz';
 import Petroglifo from '../components/Petroglifo';
 import MarcaAgua from '../components/pasto/MarcaAgua';
 import { laja, LAJA, SIMBOLO_MUNDO } from '../theme/pasto';
@@ -213,6 +214,12 @@ export default function DiccionarioScreen({ route, navigation } = {}) {
               </View>
               <Text style={s.fon}>Grafía: {item.fon} · {ROTULO_VOZ}</Text>
               <Text style={s.ej}>{item.ej}</Text>
+              {significadosDe(item.p).length > 1 ? (
+                <View style={s.vive}>
+                  <Text style={s.viveLbl}>SIGNIFICADOS EN LOS LIBROS</Text>
+                  <Text style={s.viveFila}>{significadosDe(item.p).join(' · ')}</Text>
+                </View>
+              ) : null}
               {(() => {
                 // ¿Dónde vive esta raíz? Nombres reales que la llevan (de Raíces de la palabra).
                 const nombres = dondeViveRaiz(item.p, RAICES);
