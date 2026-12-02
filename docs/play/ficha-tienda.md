@@ -123,12 +123,12 @@ Lista de control; sin estos formularios no se puede enviar la versión:
 - [ ] Clasificación de contenido: cuestionario IARC.
 - [ ] Público objetivo y contenido (ver abajo).
 - [ ] Seguridad de los datos (ver abajo).
-- [ ] Categoría y datos de contacto de la ficha: correo [CORREO DE CONTACTO].
+- [ ] Categoría y datos de contacto de la ficha: correo alexxcact@gmail.com.
 
 ### Política de privacidad
 
 - URL pública: https://alexxcact.github.io/el-camino-de-la-lengua/privacidad.html (archivo `docs/privacidad.html`, publicado con GitHub Pages). La app la enlaza en Fuentes y créditos, sección Privacidad.
-- Debe decir que no se recopilan datos personales, que el progreso queda en el teléfono, que existe la copia de seguridad de Android (`allowBackup`) y que hay recordatorios locales opcionales. Contacto: [CORREO DE CONTACTO].
+- Debe decir que no se recopilan datos personales, que el progreso queda en el teléfono, que existe la copia de seguridad de Android (`allowBackup`) y que hay recordatorios locales opcionales. Contacto: alexxcact@gmail.com.
 
 ### Público objetivo (edades)
 
@@ -150,4 +150,4 @@ Lista de control; sin estos formularios no se puede enviar la versión:
 
 ### Contacto
 
-- **Correo de contacto de la ficha:** [CORREO DE CONTACTO].
+- **Correo de contacto de la ficha:** alexxcact@gmail.com.

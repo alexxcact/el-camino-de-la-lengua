@@ -1,7 +1,7 @@
 # Guía para publicar El Camino de la Lengua en Google Play Console
 
 **App:** El Camino de la Lengua · **Paquete:** `com.alexandercuaspud.elcaminodelalengua` · **Versión:** 1.1.0 (versionCode 3)
-**Desarrollador:** Ing. Alexander Cuaspud (cuenta personal, Colombia) · **Contacto:** [CORREO DE CONTACTO]
+**Desarrollador:** Ing. Alexander Cuaspud (cuenta personal, Colombia) · **Contacto:** alexxcact@gmail.com
 
 > **Cómo leer esta guía.** Las respuestas salen del código del repositorio: la app no hace llamadas de red, no tiene anuncios ni compras, y todo se guarda en el teléfono. Los nombres de los menús, los requisitos y los plazos de Google cambian con frecuencia. Lo que lleva la marca **[CONFIRMAR EN LA CONSOLA]** puede haber cambiado: revísalo en la pantalla o en el Centro de ayuda de Play Console antes de responder.
 
@@ -62,7 +62,7 @@ Ruta: **Política y programas > Contenido de la app > Acceso a la app**.
 
 Ruta: **Contenido de la app > Clasificación de contenido > Iniciar cuestionario**.
 
-1. **Correo:** [CORREO DE CONTACTO]. IARC envía ahí el certificado.
+1. **Correo:** alexxcact@gmail.com. IARC envía ahí el certificado.
 2. **Categoría:** la más cercana a un juego. Las categorías y su redacción cambian **[CONFIRMAR EN LA CONSOLA]**. Si ninguna encaja, busca una opción de tipo "Referencia, noticias o educación", aunque al haberla creado como juego lo normal es responder como juego.
 
 Respuestas sugeridas, todas basadas en el código:
@@ -188,7 +188,7 @@ Ruta: **Contenido de la app > Política de privacidad**.
 - El repositorio es público, así que todo lo que pongas ahí se verá.
 
 **Qué debe decir la política** (solo cosas que la app hace):
-- Quién la publica: Ing. Alexander Cuaspud. Contacto: [CORREO DE CONTACTO].
+- Quién la publica: Ing. Alexander Cuaspud. Contacto: alexxcact@gmail.com.
 - Qué se guarda y dónde: nombre del jugador (máximo 15 caracteres) y progreso, solo en el teléfono.
 - Que el apellido de El secreto de tu apellido y los nombres del Duelo de 2 no se guardan.
 - Que no hay servidores, anuncios, compras, analítica ni cuentas.
@@ -222,7 +222,7 @@ Sin emojis (ni en los textos ni en las capturas: revisa el punto 0.6). Menciona 
 En **Crecimiento > Presencia en Play Store > Configuración de la tienda** **[CONFIRMAR EN LA CONSOLA]**:
 - **Categoría:** juego, categoría **Educativos** (o el nombre vigente).
 - **Etiquetas:** las que describan el contenido (educación, idiomas, etc.), de la lista que ofrece la consola.
-- **Datos de contacto:** el correo [CORREO DE CONTACTO] es obligatorio y **se ve en la ficha pública**. El sitio web es opcional y podría ser la página de GitHub Pages.
+- **Datos de contacto:** el correo alexxcact@gmail.com es obligatorio y **se ve en la ficha pública**. El sitio web es opcional y podría ser la página de GitHub Pages.
 
 ---
 
@@ -238,7 +238,7 @@ En **Crecimiento > Presencia en Play Store > Configuración de la tienda** **[CO
 4. Agrega los correos uno por uno o sube un archivo CSV.
 5. Los correos deben ser **cuentas de Google** (Gmail o Workspace), porque así se descarga la app desde Play.
 6. Conviene invitar a **más de 12 personas** (por ejemplo 15 a 20), por si alguien se sale.
-7. Agrega un correo o una URL de comentarios para que los testers te escriban: [CORREO DE CONTACTO].
+7. Agrega un correo o una URL de comentarios para que los testers te escriban: alexxcact@gmail.com.
 8. Guarda los cambios.
 
 **Sobre los testers:**
