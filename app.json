@@ -30,7 +30,9 @@
         "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.RECORD_AUDIO",
+        "com.google.android.c2dm.permission.RECEIVE",
+        "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"
       ]
     },
     "web": {
@@ -57,7 +59,8 @@
         }
       ],
       "./plugins/firma-upload",
-      "./plugins/rutas-cortas-cmake"
+      "./plugins/rutas-cortas-cmake",
+      "./plugins/sin-fcm"
     ]
   }
 }

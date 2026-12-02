@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Linking } from 'react-native';
+import { URL_PRIVACIDAD } from '../data/privacidad';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
 import { fonts } from '../theme/fonts';
@@ -113,6 +114,20 @@ export default function CreditosScreen() {
         <Text style={s.nota}>El emblema es una interpretación del Sol de los Pastos de la cerámica pasta.</Text>
       </View>
 
+      <Text style={s.seccion}>Privacidad</Text>
+      <View style={s.card}>
+        <Text style={s.nota}>El juego no pide cuentas, no tiene anuncios ni compras y no envía tus datos a ningún servidor. Tu nombre y tu progreso se guardan solo en este teléfono.</Text>
+        <TouchableOpacity
+          style={s.enlace}
+          onPress={() => Linking.openURL(URL_PRIVACIDAD).catch(() => {})}
+          accessibilityRole="link"
+          accessibilityLabel="Leer la política de privacidad completa"
+        >
+          <Ionicons name="shield-checkmark" size={18} color={colors.turquesaClaro} />
+          <Text style={s.enlaceTxt}>Leer la política de privacidad</Text>
+        </TouchableOpacity>
+      </View>
+
       <Text style={s.pie}>Hecho con respeto por la lengua y el territorio Pasto.</Text>
       </ScrollView>
     </View>
@@ -128,6 +143,8 @@ const s = StyleSheet.create({
   sub:      { color: colors.turquesaSuave, fontSize: 13, fontFamily: fonts.medium, marginTop: 2, textAlign: 'center' },
 
   card:  { ...ui.card, padding: 16, marginBottom: 12, overflow: 'hidden' },
+  enlace: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10, paddingVertical: 8 },
+  enlaceTxt: { color: colors.turquesaClaro, fontSize: 14, fontFamily: fonts.bold, textDecorationLine: 'underline' },
   autor: { paddingTop: 0, alignItems: 'center', borderColor: 'rgba(250,199,117,0.5)' },
   lbl:   { fontSize: 10, color: colors.turquesaSuave, fontFamily: fonts.bold, letterSpacing: 2.5, marginTop: 14 },
   vozRol: { color: colors.turquesaSuave, fontSize: 13, fontFamily: fonts.medium, textAlign: 'center', marginTop: 2, marginBottom: 4 },
