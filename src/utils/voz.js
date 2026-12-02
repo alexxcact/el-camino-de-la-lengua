@@ -5,37 +5,49 @@
 // la app no se cae.
 import { VOZ_SABEDOR } from '../data/vozSabedor';
 
-let Audio = null;
+let crearReproductor = null;
 let Speech = null;
-try { Audio = require('expo-av').Audio; } catch (e) {}
+try { crearReproductor = require('expo-audio').createAudioPlayer; } catch (e) {}
 try { Speech = require('expo-speech'); } catch (e) {}
 
-let actual = null; // el sonido que está sonando, para detenerlo al pedir otro
+let actual = null; // el reproductor que está sonando, para detenerlo al pedir otro
 
-async function soltarActual() {
-  const s = actual;
+function soltarActual() {
+  const p = actual;
   actual = null;
-  if (!s) return;
-  try { await s.stopAsync(); } catch (e) {}
-  try { await s.unloadAsync(); } catch (e) {}
+  if (!p) return;
+  try { p.pause(); } catch (e) {}
+  try { p.remove(); } catch (e) {}
 }
 
 export function tieneVozPropia(texto) {
   return !!VOZ_SABEDOR[texto];
 }
 
-export async function decirPalabra(texto) {
+export function decirPalabra(texto) {
   try {
     if (!texto) return;
     try { Speech && Speech.stop(); } catch (e) {}
-    await soltarActual();
+    soltarActual();
     const fuente = VOZ_SABEDOR[texto];
-    if (fuente && Audio) {
-      const { sound } = await Audio.Sound.createAsync(fuente, { shouldPlay: true, volume: 1 });
-      actual = sound;
-      sound.setOnPlaybackStatusUpdate((st) => {
-        if (st.didJustFinish && actual === sound) soltarActual();
+    if (fuente && crearReproductor) {
+      const player = crearReproductor(fuente);
+      actual = player;
+      player.addListener('playbackStatusUpdate', (st) => {
+        if (st.didJustFinish && actual === player) soltarActual();
       });
+      // expo-audio carga el archivo en segundo plano y un play() que llega antes
+      // de tiempo se pierde: se insiste cada 100 ms hasta que suena (máx. 2 s).
+      let intentos = 0;
+      const insistir = () => {
+        if (actual !== player) return;
+        try {
+          if (player.playing || player.currentTime > 0) return;
+          player.play();
+        } catch (e) {}
+        if (++intentos < 20) setTimeout(insistir, 100);
+      };
+      insistir();
       return;
     }
     if (Speech) Speech.speak(texto, { language: 'es-CO', rate: 0.8 });

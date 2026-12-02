@@ -87,7 +87,7 @@ export default function ApellidoScreen() {
       : 'No lo encontré en los libros que consultamos. Puede venir de otra lengua o no estar escrito todavía, y sigue siendo parte de tu historia.';
 
   return (
-    <KeyboardAvoidingView style={s.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={s.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <FondoSimbolos variante="juego" />
       <SelloApertura simbolo={simboloDeJuego('apellido')} />
       <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>

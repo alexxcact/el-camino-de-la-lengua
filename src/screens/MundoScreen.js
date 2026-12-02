@@ -236,7 +236,7 @@ export default function MundoScreen({ route, navigation }) {
                 <Text style={est.relatoIr}>Escuchar ›</Text>
               </TouchableOpacity>
             )}
-            <BotonGlow texto="Ir al mapa" onPress={() => navigation.navigate('Mapa')} variante="secundario" tamano="sm" />
+            <BotonGlow texto="Ir al mapa" onPress={() => navigation.popTo('Mapa')} variante="secundario" tamano="sm" />
           </View>
         )}
       </ScrollView>
@@ -285,7 +285,7 @@ export default function MundoScreen({ route, navigation }) {
               )}
               <BotonGlow
                 texto="Ir al mapa"
-                onPress={() => { cerrarModal(); navigation.navigate('Mapa'); }}
+                onPress={() => { cerrarModal(); navigation.popTo('Mapa'); }}
                 variante={relato ? 'secundario' : 'primario'}
                 tamano={relato ? 'md' : 'lg'}
               />

@@ -269,7 +269,7 @@ export function PerfilScreen({ navigation }) {
       {editando && (
         <View style={ps.modalOverlay}>
           <LinearGradient colors={['rgba(11,31,42,0.94)', 'rgba(15,110,86,0.88)']} style={StyleSheet.absoluteFill} />
-          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={ps.modalKav}>
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={ps.modalKav}>
             <View style={ps.modalCard}>
               <Text style={ps.modalTit}>Cambiar nombre</Text>
               <View style={ps.modalInputWrap}>

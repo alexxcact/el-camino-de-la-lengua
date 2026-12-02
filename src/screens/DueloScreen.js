@@ -176,7 +176,7 @@ export default function DueloScreen({ navigation }) {
   function Config() {
     const puedeEmpezar = nombres[0].trim().length > 0 && nombres[1].trim().length > 0 && bancoSeleccionado.length > 0;
     return (
-      <KeyboardAvoidingView style={s.bg} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={s.bg} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <FondoSimbolos variante="juego" />
         <SelloApertura simbolo={simboloDeJuego('duelo')} />
         <ScrollView contentContainerStyle={s.configContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>

@@ -23,9 +23,6 @@ import MarcaAgua from '../components/pasto/MarcaAgua';
 import { laja, LAJA, SIMBOLO_MUNDO } from '../theme/pasto';
 import FondoSimbolos from '../components/FondoSimbolos';
 
-if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
-  UIManager.setLayoutAnimationEnabledExperimental(true);
-}
 
 // Normaliza para buscar: minúsculas, sin tildes
 const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');

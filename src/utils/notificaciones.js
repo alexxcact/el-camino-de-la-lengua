@@ -49,9 +49,9 @@ export async function programarNotificacionDiaria(hora = 16, nombre = 'Caminante
         body: 'Tu palabra del día te espera en El Camino de la Lengua',
       },
       trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DAILY,
         hour: Math.max(0, Math.min(23, hora)),
         minute: 0,
-        repeats: true,
         channelId: CANAL_ID,
       },
     });

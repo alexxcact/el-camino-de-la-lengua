@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { volverAlTerritorio, abrirPalabraEnDiccionario } from './navegacion.js';
 const require = createRequire(import.meta.url);
-const { StackRouter, CommonActions } = require('@react-navigation/routers');
+const { StackRouter, CommonActions, StackActions } = require('@react-navigation/routers');
 
 test('repetir y cerrar el final conserva una sola instancia de MainTabs', () => {
   const router = StackRouter({ initialRouteName: 'MainTabs' });
@@ -13,6 +13,9 @@ test('repetir y cerrar el final conserva una sola instancia de MainTabs', () => 
   const navigation = {
     navigate(name, params) {
       estado = router.getStateForAction(estado, CommonActions.navigate(name, params), options);
+    },
+    popTo(name, params) {
+      estado = router.getStateForAction(estado, StackActions.popTo(name, params), options);
     },
   };
   for (let i = 0; i < 5; i++) {
@@ -34,6 +37,9 @@ test('abrir una palabra en el diccionario reutiliza MainTabs y pasa el palabraId
   const navigation = {
     navigate(name, params) {
       estado = router.getStateForAction(estado, CommonActions.navigate(name, params), options);
+    },
+    popTo(name, params) {
+      estado = router.getStateForAction(estado, StackActions.popTo(name, params), options);
     },
   };
   for (const palabraId of [7, 42]) {

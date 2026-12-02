@@ -300,7 +300,7 @@ export function DictadoScreen({ route, navigation }) {
   return (
     <KeyboardAvoidingView
       style={s.bg}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <FondoSimbolos variante="juego" />
       <SelloApertura simbolo={simboloDeJuego('dictado', mundoId)} />

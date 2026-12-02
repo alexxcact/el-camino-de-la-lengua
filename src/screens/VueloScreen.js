@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Animated, Pressable, TouchableOpacity, ScrollView, AppState } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { estiloTabBar } from '../theme/tabBar';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path, Circle, G, Rect } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
@@ -38,8 +39,7 @@ const AVE_H = Math.round((AVE_W * 475) / 560);
 const GRAVEDAD = 1000;    // px/s²
 const IMPULSO = 380;      // px/s hacia arriba en cada toque
 const CAIDA_MAX = 520;
-// Mismo estilo que la barra de pestañas de App.js (se restaura al salir).
-const TAB_BAR = { backgroundColor: colors.nocheHeader, borderTopWidth: 0, height: 68, paddingBottom: 10, paddingTop: 6, elevation: 0 };
+
 
 export default function VueloScreen({ navigation }) {
   const { estado, registrarVuelo, registrarFallo, verificarLogros } = useJuego();
@@ -87,12 +87,13 @@ export default function VueloScreen({ navigation }) {
     };
   }, [dims]);
 
+  const insets = useSafeAreaInsets();
   // Pantalla completa: se oculta la barra de pestañas mientras se vuela.
   useEffect(() => {
     const tabs = navigation.getParent?.();
     tabs?.setOptions?.({ tabBarStyle: { display: 'none' } });
-    return () => tabs?.setOptions?.({ tabBarStyle: TAB_BAR });
-  }, [navigation]);
+    return () => tabs?.setOptions?.({ tabBarStyle: estiloTabBar(insets) });
+  }, [navigation, insets]);
 
   // Aleteo continuo de colibrí
   useEffect(() => {

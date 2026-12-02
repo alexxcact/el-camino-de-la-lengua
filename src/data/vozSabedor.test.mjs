@@ -26,5 +26,5 @@ test('la app reconoce la voz del sabedor y ya no la presenta como sintética', (
     assert.ok(!/sint[eé]tica/i.test(fs.readFileSync(f, 'utf8')), f);
   }
   const voz = fs.readFileSync('src/utils/voz.js', 'utf8');
-  assert.ok(voz.includes('VOZ_SABEDOR[texto]') && voz.includes('Audio.Sound.createAsync'));
+  assert.ok(voz.includes('VOZ_SABEDOR[texto]') && voz.includes("require('expo-audio')"));
 });

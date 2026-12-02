@@ -210,7 +210,7 @@ export default function RetoDiarioScreen({ navigation }) {
   };
 
   return (
-    <KeyboardAvoidingView style={s.bg} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={s.bg} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <FondoSimbolos variante="juego" />
       <SelloApertura simbolo={simboloDeJuego('reto')} />
       <ScrollView contentContainerStyle={{ padding: 14, flexGrow: 1 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>

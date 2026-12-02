@@ -11,6 +11,10 @@ for dens, lado in tam.items():
     d = os.path.join(res, 'mipmap-' + dens)
     for archivo, m in (('ic_launcher.png', 'full'), ('ic_launcher_round.png', 'round'), ('ic_launcher_foreground.png', 'fg')):
         maestros[m].resize((lado, lado), Image.LANCZOS).save(os.path.join(d, archivo), optimize=True)
+        # expo prebuild genera .webp con el mismo nombre: se quitan para no duplicar recursos.
+        webp = os.path.join(d, archivo[:-4] + '.webp')
+        if os.path.exists(webp):
+            os.remove(webp)
 maestros['full'].convert('RGB').save(os.path.join('assets', 'images', 'icon.png'), optimize=True)
 maestros['fg'].save(os.path.join('assets', 'images', 'adaptive-icon.png'), optimize=True)
 maestros['full'].resize((48, 48), Image.LANCZOS).save(os.path.join('assets', 'images', 'favicon.png'), optimize=True)

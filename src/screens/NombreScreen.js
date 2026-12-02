@@ -56,7 +56,7 @@ export default function NombreScreen({ navigation }) {
   const valido = texto.trim().length >= 2;
 
   return (
-    <KeyboardAvoidingView style={s.bg} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={s.bg} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <LinearGradient colors={colors.gradAurora} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
       <FondoSimbolos variante="inicio" />
       <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
@@ -150,11 +150,9 @@ const s = StyleSheet.create({
     backgroundColor: colors.nocheProfundo, borderRadius: radii.md,
     borderWidth: 2, borderColor: 'rgba(93,202,165,0.4)', marginBottom: 20,
   },
-  inputWrapFoco: {
-    borderColor: colors.turquesa,
-    shadowColor: colors.turquesa, shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.6, shadowRadius: 10, elevation: 6,
-  },
+  // Solo cambia el borde: añadir sombra/elevación al enfocar hace que la Nueva
+  // Arquitectura vuelva a crear la vista y el teclado pierde la conexión con el campo.
+  inputWrapFoco: { borderColor: colors.turquesa },
   input: { paddingHorizontal: 16, fontSize: 20, color: colors.cielo, textAlign: 'center', fontFamily: fonts.bold },
 
   btns: { alignSelf: 'stretch', gap: 14, alignItems: 'center' },

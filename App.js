@@ -2,8 +2,10 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
-import { Text, View, StatusBar } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Text, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as SplashScreen from 'expo-splash-screen';
 import { Ionicons } from '@expo/vector-icons';
 import {
@@ -18,6 +20,7 @@ import { JuegoProvider } from './src/context/JuegoContext';
 import { colors } from './src/theme/colors';
 import { fonts } from './src/theme/fonts';
 import { cargarSonidos } from './src/utils/sonidos';
+import { estiloTabBar } from './src/theme/tabBar';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -48,6 +51,10 @@ import { PerfilScreen }  from './src/screens/PerfilScreen';
 const Tab        = createBottomTabNavigator();
 const RootStack  = createStackNavigator();
 const MapaStack  = createStackNavigator();
+// Los navegadores se crean una sola vez (fuera de los componentes).
+const JuegosStack = createStackNavigator();
+const DiccionarioStack = createStackNavigator();
+const PerfilStack = createStackNavigator();
 
 const hdrOpts = {
   headerStyle:      { backgroundColor: colors.nocheHeader, shadowColor: 'transparent', elevation: 0 },
@@ -71,7 +78,7 @@ function MapaStackScreen() {
 }
 
 function JuegosStackScreen() {
-  const Stack = createStackNavigator();
+  const Stack = JuegosStack;
   return (
     <Stack.Navigator screenOptions={hdrOpts}>
       <Stack.Screen name="JuegosMain" component={JuegosScreen} options={{ headerShown: false }} />
@@ -91,7 +98,7 @@ function JuegosStackScreen() {
 }
 
 function DiccionarioStackScreen() {
-  const Stack = createStackNavigator();
+  const Stack = DiccionarioStack;
   return (
     <Stack.Navigator screenOptions={hdrOpts}>
       <Stack.Screen name="DiccionarioMain" component={DiccionarioScreen} options={{ title: 'Diccionario Pasto' }} />
@@ -100,7 +107,7 @@ function DiccionarioStackScreen() {
 }
 
 function PerfilStackScreen() {
-  const Stack = createStackNavigator();
+  const Stack = PerfilStack;
   return (
     <Stack.Navigator screenOptions={hdrOpts}>
       <Stack.Screen name="PerfilMain" component={PerfilScreen} options={{ title: 'Mi progreso' }} />
@@ -116,12 +123,13 @@ function TabIcon({ name, focused, color }) {
 }
 
 function MainTabs() {
+  const insets = useSafeAreaInsets();
   return (
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
         tabBarHideOnKeyboard: true,
-        tabBarStyle: { backgroundColor: colors.nocheHeader, borderTopWidth: 0, height: 68, paddingBottom: 10, paddingTop: 6, elevation: 0 },
+        tabBarStyle: estiloTabBar(insets),
         tabBarActiveTintColor:   colors.doradoNeon,
         tabBarInactiveTintColor: colors.turquesaSuave,
         tabBarLabelStyle:        { fontSize: 10, fontFamily: fonts.bold },
@@ -159,10 +167,11 @@ export default function App() {
   if (!fontsLoaded) return null;
 
   return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
     <SafeAreaProvider>
       <View style={{ flex: 1 }} onLayout={onLayoutRootView}>
       <JuegoProvider>
-        <StatusBar barStyle="light-content" backgroundColor={colors.noche} />
+        <StatusBar style="light" />
         <NavigationContainer>
           <RootStack.Navigator screenOptions={{ headerShown: false }}>
             <RootStack.Screen name="Bienvenida" component={BienvenidaScreen} />
@@ -175,5 +184,6 @@ export default function App() {
       </JuegoProvider>
       </View>
     </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }

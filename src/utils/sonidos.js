@@ -1,4 +1,4 @@
-import { Audio } from 'expo-av';
+import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { sonidoActivo } from './ajustes';
 
 const fuentes = {
@@ -15,10 +15,13 @@ let listo = false;
 // Precarga todos los sonidos al iniciar la app (try/catch silencioso).
 export async function cargarSonidos() {
   try {
-    await Audio.setAudioModeAsync({ playsInSilentModeIOS: false });
+    // true: igual que con expo-av, la app suena aunque el teléfono esté en
+    // vibración (con false, expo-audio en Android no reproduce nada en silencio).
+    await setAudioModeAsync({ playsInSilentMode: true });
     for (const k of Object.keys(fuentes)) {
-      const { sound } = await Audio.Sound.createAsync(fuentes[k], { volume: 0.4 });
-      cargados[k] = sound;
+      const player = createAudioPlayer(fuentes[k]);
+      player.volume = 0.4;
+      cargados[k] = player;
     }
     listo = true;
   } catch (e) {}
@@ -27,9 +30,10 @@ export async function cargarSonidos() {
 async function reproducir(k) {
   try {
     if (!sonidoActivo() || !listo) return;
-    const s = cargados[k];
-    if (!s) return;
-    await s.replayAsync();   // reinicia y reproduce aunque ya estuviera sonando
+    const p = cargados[k];
+    if (!p) return;
+    await p.seekTo(0);   // reinicia y reproduce aunque ya estuviera sonando
+    p.play();
   } catch (e) {}
 }
 
