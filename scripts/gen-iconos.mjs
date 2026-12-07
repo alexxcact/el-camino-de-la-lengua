@@ -58,6 +58,9 @@ const svgs = {
   // Primer plano adaptativo: solo el sol dentro de la zona segura (66/108 ≈ 61 %; el sol llega justo a su borde).
   fg: `<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${L}" viewBox="0 0 ${L} ${L}">
     ${solEn(L / 2, L / 2, L * 0.66, { conBorde: true })}</svg>`,
+  // Pantalla de carga (expo-splash-screen): el sol solo, casi a todo el lienzo, sobre fondo transparente.
+  splash: `<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${L}" viewBox="0 0 ${L} ${L}">
+    ${solEn(L / 2, L / 2, L * 0.96, { conBorde: true })}</svg>`,
 };
 
 const chrome = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';

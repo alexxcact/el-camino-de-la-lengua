@@ -18,4 +18,7 @@ for dens, lado in tam.items():
 maestros['full'].convert('RGB').save(os.path.join('assets', 'images', 'icon.png'), optimize=True)
 maestros['fg'].save(os.path.join('assets', 'images', 'adaptive-icon.png'), optimize=True)
 maestros['full'].resize((48, 48), Image.LANCZOS).save(os.path.join('assets', 'images', 'favicon.png'), optimize=True)
+splash = os.path.join(src, 'splash.png')
+if os.path.exists(splash):
+    Image.open(splash).convert('RGBA').save(os.path.join('assets', 'images', 'splash.png'), optimize=True)
 print('ok')
