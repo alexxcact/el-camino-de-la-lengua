@@ -163,6 +163,9 @@ const s = StyleSheet.create({
     position: 'absolute', top: 110, alignSelf: 'center',
     paddingHorizontal: 20, paddingVertical: 12,
     borderRadius: radii.md, borderColor: 'rgba(250,199,117,0.6)', alignItems: 'center',
+    // Opaco: va encima del HUD y con el fondo translúcido de la tarjeta se
+    // leían "1 día · 0 hoy" a través del aviso.
+    backgroundColor: colors.nocheCard, zIndex: 30, elevation: 30,  // por debajo del SaludoDiario (40)
   },
   toastTxt: { color: colors.doradoNeon, fontSize: 14, fontFamily: fonts.extra },
   toastSub: { color: colors.turquesaSuave, fontSize: 13, fontFamily: fonts.medium, marginTop: 2 },

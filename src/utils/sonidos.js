@@ -15,9 +15,13 @@ let listo = false;
 // Precarga todos los sonidos al iniciar la app (try/catch silencioso).
 export async function cargarSonidos() {
   try {
-    // true: igual que con expo-av, la app suena aunque el teléfono esté en
-    // vibración (con false, expo-audio en Android no reproduce nada en silencio).
-    await setAudioModeAsync({ playsInSilentMode: true });
+    // playsInSilentMode: igual que con expo-av, la app suena aunque el teléfono
+    // esté en vibración (con false, expo-audio en Android no reproduce nada).
+    // mixWithOthers: la app no pide el "foco de audio" de Android. Con el foco,
+    // una llamada, una nota de voz o una notificación de WhatsApp pausaban o
+    // dejaban en espera la voz y los efectos, y la app quedaba muda un rato.
+    // Son sonidos cortos: mezclarlos con lo que suene en otra app no molesta.
+    await setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'mixWithOthers' });
     for (const k of Object.keys(fuentes)) {
       const player = createAudioPlayer(fuentes[k]);
       player.volume = 0.4;
@@ -32,6 +36,9 @@ async function reproducir(k) {
     if (!sonidoActivo() || !listo) return;
     const p = cargados[k];
     if (!p) return;
+    // Si el reproductor nativo falló alguna vez (p. ej. Android sin canales de
+    // audio), queda en 'idle' y no vuelve a sonar en toda la sesión: se recarga.
+    try { if (p.currentStatus?.playbackState === 'idle') p.replace(fuentes[k]); } catch (e) {}
     await p.seekTo(0);   // reinicia y reproduce aunque ya estuviera sonando
     p.play();
   } catch (e) {}

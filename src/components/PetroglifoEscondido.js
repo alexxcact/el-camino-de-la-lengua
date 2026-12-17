@@ -42,7 +42,7 @@ export default function PetroglifoEscondido({ lugar, tamano = 56, style }) {
   const escala = brillo.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 1.35, 1] });
 
   return (
-    <View style={[s.wrap, style]} pointerEvents="box-none">
+    <View style={[s.wrap, style, aviso && s.encima]} pointerEvents="box-none">
       <TouchableOpacity
         onPress={tocar}
         disabled={encontrado}
@@ -73,6 +73,9 @@ export default function PetroglifoEscondido({ lugar, tamano = 56, style }) {
 
 const s = StyleSheet.create({
   wrap:     { alignItems: 'center' },
+  // Mientras se ve el aviso, la figura sube por encima de sus hermanos: en el
+  // mapa el texto del pie va después y se dibujaba encima del aviso.
+  encima:   { zIndex: 50, elevation: 50 },
   aviso:    {
     // Alineado al borde derecho de la figura: casi siempre está en una esquina
     // derecha y así el aviso no se sale de la pantalla.

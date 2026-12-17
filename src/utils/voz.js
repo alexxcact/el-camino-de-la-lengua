@@ -12,12 +12,17 @@ try { Speech = require('expo-speech'); } catch (e) {}
 
 let actual = null; // el reproductor que está sonando, para detenerlo al pedir otro
 
+// Cada palabra crea su propio reproductor. En Android, remove() solo lo saca de
+// la lista del módulo: el reproductor nativo (con su canal de audio) seguía vivo
+// hasta que pasara el recolector de basura. Tras muchas palabras seguidas
+// (Escucha, Diccionario) Android se quedaba sin canales y la app enmudecía.
+// release() lo libera de inmediato (y también lo saca de la lista).
 function soltarActual() {
   const p = actual;
   actual = null;
   if (!p) return;
   try { p.pause(); } catch (e) {}
-  try { p.remove(); } catch (e) {}
+  try { p.release(); } catch (e) {}
 }
 
 export function tieneVozPropia(texto) {
